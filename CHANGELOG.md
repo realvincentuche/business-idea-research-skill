@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2 · 2026-12-16
+
+- Made evaluating a supplied business idea in a target country or market the default. Opportunity discovery remains available on request.
+- Added an example evaluation prompt, agent-specific installation paths and file checks for Windows PowerShell, macOS Zsh and Linux Bash.
+
 ## 1.0.1 · 2026-12-16
 
 - Updated the introduction and prompts for a global audience.

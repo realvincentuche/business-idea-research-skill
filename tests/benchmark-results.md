@@ -2,6 +2,12 @@
 
 These are development checks with synthetic inputs. They do not demonstrate real business success. See [replay prompts](test-cases.md) and the [rubric](evaluation-rubric.md).
 
+## Installation checks · 1.0.2
+
+Ran the [README installation commands](../README.md#install) on Windows using PowerShell and Git Bash with isolated home paths containing spaces. All six combinations of shell and personal destination (Codex, Claude Code and GitHub Copilot) printed the expected skill name. Each installed copy matched all 24 source files including the licence. Each repeat installation stopped and preserved a local edit.
+
+These checks cover file placement and overwrite protection. Native Linux, macOS, Zsh and in-client discovery were not tested. The 22 automated repository tests passed after the update. The behavioral screens below predate the change to the default evaluation instructions.
+
 ## Automated and structural checks
 
 Local Windows PowerShell, Node.js 24.16.0, standard library, no network needed to run the Node suite. Run `node --test` from the repository root. The complete suite comprises 20 calculation and CLI tests plus two packaging checks. Tests cover cohort arithmetic, cash timing, price and acquisition thresholds, scenarios, sensitivity, boundary conditions, malformed inputs, score intervals, profile consistency and local links.

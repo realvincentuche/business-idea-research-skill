@@ -1,60 +1,101 @@
 # Business Idea Research Skill
 
-An open-source [Agent Skill](https://agentskills.io/specification) for discovering, researching and evaluating business opportunities across industries and global markets. It helps you decide whether customers will pay, whether the economics can sustain a profit and what to test before committing capital.
+**Is your business idea worth pursuing in your target market, and can it make a sustainable profit?**
 
-**Adequate research + adequate intelligence = better achievement of purpose.**
+Give this open-source [Agent Skill](https://agentskills.io/specification) a business idea and a country or target market. It investigates local demand, what customers pay, competing alternatives and the costs of acquiring and serving customers. You get a recommendation, the evidence behind it and the assumptions most likely to change it.
 
-A profitable order can still leave a business short of cash. A growing customer count can hide weak retention. The skill checks the records behind those numbers, flags what remains unknown and recommends the next step.
+## Evaluate your idea
+
+After [installation](#install), start with a prompt like this. Replace the bracketed text with your market.
+
+> I want to offer a monthly bookkeeping service to independent retailers in [country]. Would this business be viable and sustainably profitable there? Research local competitors and prices, estimate how many paying clients I need to break even, and recommend whether to proceed.
+
+An idea and a market are enough to start. If you know your proposed price, launch budget, customer segment or time horizon, include them. The agent uses the research tools and records available to it. If it cannot verify a critical input, it explains what is unknown and how to test it.
+
+The report answers three questions.
+
+- **Will people pay?** Which buyers have this problem, what do they spend today and why might they switch?
+- **Can the business make money?** What do acquisition, delivery and overhead cost? What price, volume and cash reserves would the business need?
+- **What should you do next?** Get a verdict, the strongest case against it and the lowest-cost test that could change it.
+
+The same evaluation works for SaaS, AI products, marketplaces, e-commerce, digital and physical goods, subscriptions, services and conventional businesses.
 
 ## Install
 
-Clone into a fresh directory. Inspect the skill before enabling it. The installable unit is [business-idea-research](business-idea-research/SKILL.md), one level below the repository root so its directory matches the declared name. Copy that directory intact into one supported skills location. Retain the MIT licence with distributed copies.
+Use Git to download the repository, or extract the [source ZIP](https://github.com/realvincentuche/business-idea-research-skill/archive/refs/heads/main.zip) and open the extracted folder in your terminal. The Markdown skill works without Node.js. Only the optional calculators and tests require Node.js 20+.
 
 ```sh
 git clone https://github.com/realvincentuche/business-idea-research-skill.git
 cd business-idea-research-skill
 ```
 
-For personal Codex use on Windows with PowerShell, from the cloned repository
+Inspect [the skill](business-idea-research/SKILL.md) before enabling it. Run the following steps from the repository root, where you can see `LICENSE` and the `business-idea-research` folder.
+
+### 1. Choose your agent
+
+For a personal installation, run **one command** from the table in your terminal. Keep that terminal open for step 2.
+
+|Agent|Windows · PowerShell|macOS · Zsh or Linux · Bash|
+|---|---|---|
+|[Codex](https://developers.openai.com/codex/skills/)|`$skills = Join-Path $HOME '.agents/skills'`|`skills="$HOME/.agents/skills"`|
+|[Claude Code](https://code.claude.com/docs/en/skills)|`$skills = Join-Path $HOME '.claude/skills'`|`skills="$HOME/.claude/skills"`|
+|[GitHub Copilot](https://docs.github.com/en/copilot/concepts/customizations/agent-skills)|`$skills = Join-Path $HOME '.copilot/skills'`|`skills="$HOME/.copilot/skills"`|
+
+For a project-only installation, copy the entire `business-idea-research` folder into the target project's `.agents/skills/` for Codex, `.claude/skills/` for Claude Code or `.github/skills/` for Copilot. Copy `LICENSE` into the installed folder and skip to step 3. For other compatible agents, use their documented skills location.
+
+### 2. Copy and verify the files
+
+The commands stop if the destination already exists. For upgrades, review the new files before replacing an existing installation. Keep private research outside the skill folder.
+
+#### Windows · PowerShell
 
 ```powershell
-$skills = Join-Path $HOME '.agents/skills'
-$target = Join-Path $skills 'business-idea-research'
-if (Test-Path -LiteralPath $target) { throw 'Review the existing installation first.' }
-New-Item -ItemType Directory -Force -Path $skills | Out-Null
-Copy-Item -LiteralPath ./business-idea-research -Destination $target -Recurse
-Copy-Item -LiteralPath ./LICENSE -Destination $target
+& {
+    $ErrorActionPreference = 'Stop'
+    if (-not $skills) { throw 'Choose an agent in step 1 first.' }
+    $target = Join-Path $skills 'business-idea-research'
+    New-Item -ItemType Directory -Force -Path $skills | Out-Null
+    New-Item -ItemType Directory -Path $target | Out-Null
+    Copy-Item -Path ./business-idea-research/* -Destination $target -Recurse
+    Copy-Item -LiteralPath ./LICENSE -Destination $target
+    Get-Content -LiteralPath (Join-Path $target 'SKILL.md') -TotalCount 2
+}
 ```
 
-For a POSIX shell
+#### macOS (Zsh) and Linux (Bash)
+
+Run this block once in the same terminal as step 1. Use Terminal with Zsh on macOS or a Bash terminal on Linux.
 
 ```sh
-skills="$HOME/.agents/skills"
-mkdir -p "$skills" &&
-  mkdir "$skills/business-idea-research" &&
-  cp -R business-idea-research/. "$skills/business-idea-research/" &&
-  cp LICENSE "$skills/business-idea-research/"
+(
+  set -e
+  : "${skills:?Choose an agent in step 1 first}"
+  target="$skills/business-idea-research"
+  mkdir -p "$skills"
+  mkdir "$target"
+  cp -R business-idea-research/. "$target/"
+  cp LICENSE "$target/"
+  head -n 2 "$target/SKILL.md"
+)
 ```
 
-Choose the corresponding location for another host. Start a fresh session and check that the skill is discoverable. For upgrades, review changes in the checkout and replace only the files you installed. Keep private findings elsewhere.
+### 3. Check activation
 
-|Host|Typical project location relative to the project root|Activation|
-|---|---|---|
-|[Codex](https://developers.openai.com/codex/skills/)|`.agents/skills/business-idea-research/`|Use `$business-idea-research` or a matching request|
-|[Claude Code](https://code.claude.com/docs/en/skills)|`.claude/skills/business-idea-research/`|Use `/business-idea-research` or a matching request. Personal skills can use `$HOME/.claude/skills/`|
-|[GitHub Copilot](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills)|`.github/skills/business-idea-research/`|Describe the research task on a surface supporting agent skills|
-|Other agents|Use the host's documented skill directory|If discovery is unavailable, explicitly ask the agent to read the entry point and linked files|
+The file check should print `---` followed by `name: business-idea-research`. Start a fresh agent session and try the evaluation prompt above.
 
-The skill uses portable Markdown and YAML without provider-specific tool grants. It follows the [Agent Skills format](https://agentskills.io/specification) and progressive disclosure patterns reviewed in [OpenAI's plugin examples](https://github.com/openai/plugins) and [Anthropic's skill examples](https://github.com/anthropics/skills). Host paths and invocation conventions were reviewed on 2026-12-16. See [verification scope](tests/benchmark-results.md) for actual executions. Automatic activation, parallel work, scripts, networking, MCP and storage are host dependent.
+- **Codex** — Prefix the prompt with `$business-idea-research`.
+- **Claude Code** — Prefix the prompt with `/business-idea-research`.
+- **GitHub Copilot** — Ask a skill-enabled Copilot client to use the `business-idea-research` skill for the evaluation.
 
-## Try it
+If the agent cannot find the skill, check that `business-idea-research/SKILL.md` sits directly under its skills directory. You can also ask the agent to read that file and its linked references explicitly.
 
-- `$business-idea-research Evaluate a one-time digital product purchase. Separate advertised prices, acquisition costs and repeat purchases. Use only the supplied data.`
-- `Discover underserved needs among independent retailers in my target market. Find evidence of existing spending, screen each candidate, then investigate the strongest two within 25 public requests.`
-- `Compare a two-sided delivery marketplace with a managed courier service over 12 months. Use the same local market and capital limit, challenge both and show cash requirements.`
-- `Reassess the attached subscription cohort after this month's renewals. Reconcile the founder's retention claim and identify which decision changed. Work offline.`
+The skill uses portable Markdown and YAML without provider-specific tool grants. It follows the [Agent Skills format](https://agentskills.io/specification) and patterns reviewed in [OpenAI's plugin examples](https://github.com/openai/plugins) and [Anthropic's skill examples](https://github.com/anthropics/skills). Host paths and invocation conventions were reviewed on 2026-12-16. See [verification scope](tests/benchmark-results.md) for actual executions. Automatic activation, parallel work, scripts, networking, MCP and storage depend on the host.
 
-Use for discovery, market gaps, investment and development decisions, pricing, acquisition, product-market fit, profitability and re-evaluation. Supports SaaS, AI, subscriptions, marketplaces, digital and physical products, e-commerce, services and conventional businesses. Specify country, buyer, currency, time horizon and investment at risk if known.
+## Other ways to use the skill
+
+- **Compare ideas** — Compare a delivery marketplace with a managed courier service in [country] over 12 months. Use the same capital limit and show the cash each would need.
+- **Reassess a business** — Revisit my subscription business in [country] using the attached renewal records. Explain whether the new evidence changes your verdict. Work offline.
+- **Discover opportunities** — If you want ideas, explicitly request discovery. For example, find underserved needs among independent retailers in [country], verify existing spending and investigate the two strongest candidates within 25 public requests.
 
 ## What the agent does
 
