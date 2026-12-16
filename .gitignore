@@ -1,0 +1,12 @@
+# Local research belongs outside the public project.
+.env
+.env.*
+*.pem
+*.key
+private/
+research-data/
+reports/
+node_modules/
+__pycache__/
+.DS_Store
+Thumbs.db

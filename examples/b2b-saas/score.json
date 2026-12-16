@@ -1,0 +1,44 @@
+{
+  "weights": [
+    15,
+    15,
+    10,
+    6,
+    6,
+    3,
+    4,
+    4,
+    9,
+    3,
+    7,
+    4,
+    5,
+    5,
+    4
+  ],
+  "rows": [
+    null,
+    null,
+    null,
+    {
+      "low": 5,
+      "high": 7,
+      "confidence": "medium",
+      "evidence": [
+        "S1",
+        "S2"
+      ]
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ]
+}

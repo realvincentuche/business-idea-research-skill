@@ -1,0 +1,53 @@
+{
+  "conservative": {
+    "months": 3,
+    "leads": 200,
+    "conversion": 0.09,
+    "spend": 900,
+    "price": 100,
+    "refund": 0,
+    "fee": 0,
+    "direct": 35,
+    "variable": 10,
+    "fixed": 600,
+    "churn": 0.3,
+    "frequency": 1,
+    "cash": 2000,
+    "lag": 1,
+    "target": 0
+  },
+  "base": {
+    "months": 3,
+    "leads": 200,
+    "conversion": 0.15,
+    "spend": 900,
+    "price": 100,
+    "refund": 0,
+    "fee": 0,
+    "direct": 30,
+    "variable": 10,
+    "fixed": 600,
+    "churn": 0.2,
+    "frequency": 1,
+    "cash": 2000,
+    "lag": 1,
+    "target": 0
+  },
+  "optimistic": {
+    "months": 3,
+    "leads": 200,
+    "conversion": 0.18,
+    "spend": 900,
+    "price": 100,
+    "refund": 0,
+    "fee": 0,
+    "direct": 28,
+    "variable": 10,
+    "fixed": 600,
+    "churn": 0.1,
+    "frequency": 1,
+    "cash": 2000,
+    "lag": 1,
+    "target": 0
+  }
+}
