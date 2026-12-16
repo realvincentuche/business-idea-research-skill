@@ -40,22 +40,27 @@ test('delayed collections reconcile cash and receivables', () => {
   close(late.receivables, late.revenue);
 });
 
-test('Nigerian invitation CAC is conditional and no repeat is assumed', () => {
-  const c = { ...single, leads:1000, price:2000, spend:50000, fixed:500000 };
+test('one-time event invitation CAC depends on conversion without repeat sales', () => {
+  const c = { ...single, leads:1000, price:20, spend:500, fixed:5000 };
   const r = cohort({ ...c, conversion:0.1 });
-  assert.equal(r.cac, 500);
+  assert.equal(r.cac, 5);
   assert.equal(r.breakEvenBuyers, 334);
-  assert.equal(r.revenue, 200000);
+  assert.equal(r.revenue, 2000);
+  assert.equal(cohort({ ...c, conversion:0.025 }).breakEvenBuyers, null);
+  const upside = cohort({ ...c, conversion:0.15 });
+  close(upside.cac, 500 / 150);
+  assert.equal(upside.revenue, 3000);
   const weak = cohort({ ...c, conversion:0.02 });
-  assert.equal(weak.cac, 2500);
+  assert.equal(weak.cac, 25);
   assert.equal(weak.breakEvenBuyers, null);
   assert.equal(weak.paybackMonth, null);
 });
 
-test('debt tracker first receipts do not force a renewal', () => {
-  const c = { ...single, leads:4, months:2, price:2000 };
-  assert.equal(cohort({ ...c, orders:[1,0] }).revenue, 8000);
-  assert.equal(cohort({ ...c, orders:[1,1] }).revenue, 16000);
+test('receivables platform first receipts do not imply renewals', () => {
+  const c = { ...single, leads:4, months:2, price:20 };
+  assert.equal(cohort({ ...c, orders:[1,0] }).revenue, 80);
+  assert.equal(cohort({ ...c, orders:[1,0.5] }).revenue, 120);
+  assert.equal(cohort({ ...c, orders:[1,1] }).revenue, 160);
 });
 
 test('marketplace charges processing against GMV through explicit cost', () => {

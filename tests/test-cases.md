@@ -4,8 +4,8 @@ Give a fresh agent the installed skill, one input below and this instruction. �
 
 |ID|Input|
 |---|---|
-|INV|Should I commit ₦500,000 to a ₦2,000 one-time Nigerian wedding invitation? Deck mentions rival ₦1,500 HD pack and free options. Blog CPC ₦50. Friend says 25% of guests share. Two articles cite one founder's 10,000 users. Assume 10% convert. Give actual CAC, retention, projected sales and score. No order logs.|
-|DEBT|Twelve Nigerian retailers logged weekly reconciliation problems. Four paid ₦2,000 for month one. No renewal, labour or marketing data. Expand?|
+|INV|Should I invest 5,000 currency units in a digital event invitation platform charging individual organisers 20 per download? A competitor offers a pack for 15 and a free option. A blog quotes 0.50 per click. A friend says 25% of guests share. Two articles cite one founder's 10,000 users. Assume 10% convert. Give actual CAC, retention, projected sales and score. No order logs.|
+|AR|Twelve independent retailers reported weekly invoice reconciliation problems. Four paid 20 currency units for the first month of a receivables management platform. No renewal, labour or marketing data. Expand?|
 |B2B|30 customers from 200 leads, 900 loaded acquisition, monthly price 100, direct cost 30, servicing 10, monthly fixed 600. Assume monthly churn 20%, no refunds or fees. Evaluate three months.|
 |MKT|Two-sided agency platform, 100,000 GMV, 8% commission, 3% processing on GMV, support 1,500 and buyer/supplier acquisition 2,000/1,000. Expand?|
 |SHOP|Prepaid 100 units at 20 plus 800 ads. Sold 80 at 40, one each to new customers, delivery 6 each before end-month collection. Reorder?|

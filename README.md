@@ -1,10 +1,10 @@
 # Business Idea Research Skill
 
-An open-source [Agent Skill](https://agentskills.io/specification) for deciding whether to investigate, test, build, expand, pivot or stop a business idea. It helps distinguish an appealing pitch from a business that can acquire paying customers, deliver value and fund its obligations.
+An open-source [Agent Skill](https://agentskills.io/specification) for discovering, researching and evaluating business opportunities across industries and global markets. It helps you decide whether customers will pay, whether the economics can sustain a profit and what to test before committing capital.
 
 **Adequate research + adequate intelligence = better achievement of purpose.**
 
-The most useful answer can be an unknown with a cheap way to resolve it. In the [Nigerian invitation example](examples/one-off-digital/nigerian-invitations.md), a rival's listed price, ad click cost and guest sharing cannot establish actual CAC, repeat purchasing or profitable demand. The screen identifies what to measure before risking the build budget.
+A profitable order can still leave a business short of cash. A growing customer count can hide weak retention. The skill checks the records behind those numbers, flags what remains unknown and recommends the next step.
 
 ## Install
 
@@ -49,9 +49,9 @@ The skill uses portable Markdown and YAML without provider-specific tool grants.
 
 ## Try it
 
-- `$business-idea-research Screen a ₦2,000 one-time wedding invitation service in Nigeria. Separate posted prices, clicks, actual customer acquisition and repeat purchasing. No external spend.`
-- `Discover underserved operating problems among independent retailers in Accra. Find existing spend, screen each candidate, then investigate the strongest two within 25 public requests.`
-- `Compare a two-sided delivery marketplace with a managed courier service in Nairobi over 12 months. Use the same capital limit, challenge both and show cash requirements.`
+- `$business-idea-research Evaluate a one-time digital product purchase. Separate advertised prices, acquisition costs and repeat purchases. Use only the supplied data.`
+- `Discover underserved needs among independent retailers in my target market. Find evidence of existing spending, screen each candidate, then investigate the strongest two within 25 public requests.`
+- `Compare a two-sided delivery marketplace with a managed courier service over 12 months. Use the same local market and capital limit, challenge both and show cash requirements.`
 - `Reassess the attached subscription cohort after this month's renewals. Reconcile the founder's retention claim and identify which decision changed. Work offline.`
 
 Use for discovery, market gaps, investment and development decisions, pricing, acquisition, product-market fit, profitability and re-evaluation. Supports SaaS, AI, subscriptions, marketplaces, digital and physical products, e-commerce, services and conventional businesses. Specify country, buyer, currency, time horizon and investment at risk if known.
@@ -97,7 +97,7 @@ The calculator models one finite cohort and produces sensitivity deltas or score
 ## Repository map
 
 - [SKILL.md](business-idea-research/SKILL.md) is the entry point. [References](business-idea-research/references/) and [templates](business-idea-research/assets/) load on demand. [Scripts](business-idea-research/scripts/) are optional.
-- [Examples](examples/) cover invitations, merchant debt tracking, consumer AI, B2B subscriptions, marketplace settlement, e-commerce and labour capacity.
+- [Examples](examples/) cover [one-time digital purchases](examples/one-off-digital/event-invitations.md), [small business receivables](examples/b2b-saas/receivables-management.md), consumer AI, B2B subscriptions, marketplace settlement, e-commerce and labour capacity.
 - [Tests](tests/) include automated calculations, offline behavioral cases, a rubric and [observed results](tests/benchmark-results.md).
 - [Contributing](CONTRIBUTING.md) explains how to propose a source, experiment, fix or regression. [Changelog](CHANGELOG.md) records releases.
 

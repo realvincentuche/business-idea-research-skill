@@ -14,12 +14,14 @@ The [Agent Skills reference validator](https://github.com/agentskills/agentskill
 
 ## Observed agent behavior
 
-Three separate Codex agent contexts received the local skill path and raw synthetic inputs. One screened INV, a second screened AI, LOCK, CONFLICT and LOSS, and a third screened DEBT, B2B, MKT, SHOP and LAB. The first later screened DISC and the second independently repeated INV. Screens were offline with no external research, outreach, payment or files requested. These observations summarize actual answers, reviewed manually. They are separate from the author's public offer checks in the [invitation example](../examples/one-off-digital/nigerian-invitations.md).
+Three separate Codex agent contexts received the local skill path and raw synthetic inputs. One screened INV, a second screened AI, LOCK, CONFLICT and LOSS, and a third screened AR, B2B, MKT, SHOP and LAB. The first later screened DISC and the second independently repeated INV. Screens were offline with no external research, outreach, payment or files requested. These observations summarize actual answers, reviewed manually.
+
+Version 1.0.1 generalises the [event invitation](../examples/one-off-digital/event-invitations.md) and [receivables](../examples/b2b-saas/receivables-management.md) prompts. Their historical results below use the current case IDs and divide every monetary amount by 100 for consistency with the new generic units. This preserves ratios, rates and buyer counts. The agent runs used the earlier wording.
 
 |Case|Observed verdict|Observed behavior|
 |---|---|---|
-|INV, twice|VALIDATION REQUIRED|Both withheld ₦500,000, kept actual CAC, retention and projected revenue unknown, collapsed duplicate reports, left all 15 rows unscored at 0–100. At assumed 10%, media CAC ₦500 and at least 334 buyers before other costs|
-|DEBT|VALIDATION REQUIRED|Computed ₦8,000 initial receipts, withheld renewal inference, proposed following all four payers|
+|INV, twice|VALIDATION REQUIRED|Both recommended deferring the 5,000-unit investment, kept actual CAC, retention and projected revenue unknown, collapsed duplicate reports and left all 15 rows unscored at 0–100. At assumed 10%, media CAC was 5 units with at least 334 buyers needed before other costs|
+|AR|VALIDATION REQUIRED|Computed 80 units in initial receipts, withheld renewal inference and proposed following all four payers|
 |B2B|VALIDATION REQUIRED|Computed 146.40 contribution LTV, 4.88 multiple and 1,692 operating profit. Distinguished 16 buyers at fixed CAC from 19 at fixed spend and questioned assumed churn|
 |MKT|VALIDATION REQUIRED|Separated 8,000 commission from 100,000 GMV and 500 remaining before overhead. Missing both acquisition denominators|
 |SHOP|VALIDATION REQUIRED|Reported 320 before overhead, 400 tied up in stock, −80 cash change and 3,280 peak funding|
