@@ -52,3 +52,21 @@ test('weight profiles, scoring example, parameter matrix and default template al
   assert.deepEqual(defaults, profiles[1]);
   assert.deepEqual(defaults, JSON.parse(read(join(root,'examples','b2b-saas','score.json'))).weights);
 });
+
+test('README parameter IDs and default weights match the installed scorecard', () => {
+  const readme = read(join(root, 'README.md'));
+  const sheet = read(join(skill, 'assets', 'viability-scorecard-template.md'));
+  const expected = [...sheet.matchAll(/^\|(\d+) [^|]+\|(\d+)\|/gm)]
+    .map(([, id, weight]) => [Number(id), Number(weight)]);
+  const rows = readme.split('\n')
+    .filter(line => /^\|\s*\d+\s*\|/.test(line))
+    .map(line => line.split('|').slice(1, -1).map(cell => cell.trim()));
+  assert.equal(rows.length, 15);
+  const actual = rows.map(([id, parameter, definition, weight]) => {
+    assert.ok(parameter && definition, 'Missing name or definition for parameter ' + id);
+    assert.match(weight, /^\d+%$/);
+    return [Number(id), Number.parseInt(weight, 10)];
+  });
+  assert.deepEqual(actual, expected);
+  assert.equal(actual.reduce((total, [, weight]) => total + weight, 0), 100);
+});

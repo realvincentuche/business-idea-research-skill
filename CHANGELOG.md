@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.3 · 2026-12-16
+
+- Listed all 15 viability parameters, their commercial meaning and default weights before installation in the README.
+- Linked the detailed evaluation guides and explained how the skill handles overlapping metrics, unknowns and critical failures.
+- Added a check that the README weights match the installed scorecard.
+
 ## 1.0.2 · 2026-12-16
 
 - Made evaluating a supplied business idea in a target country or market the default. Opportunity discovery remains available on request.
